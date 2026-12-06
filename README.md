@@ -19,7 +19,7 @@ The framework is designed using the **Page Object Model (POM)** for UI tests and
 
 1. **Clone the repository:**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/Kamlesh-lohar/kamlesh-lohar-assessment
    cd kamlesh-lohar-assessment
    ```
 
@@ -29,7 +29,15 @@ The framework is designed using the **Page Object Model (POM)** for UI tests and
    ```
 
 3. **Environment Configuration:**
-   The project uses environment variables. Ensure a `.env` file exists in the root (a template is provided in the `env.example` if available).
+   The project uses environment variables. Ensure a `.env` file exists in the root.
+   Example:
+   BASE_URL= https://www.saucedemo.com
+   API_URL=https://restful-booker.herokuapp.com
+   STANDARD_USER=standard_user
+   LOCKED_OUT_USER=locked_out_user
+   PROBLEM_USER=problem_user
+   PERFORMANCE_GLITCH_USER=performance_glitch_user
+   PASSWORD=secret_sauce
 
 ---
 
