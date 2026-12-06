@@ -33,28 +33,34 @@ export default defineConfig({
     headless: !!process.env.CI,
 
     /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
+    baseURL: process.env.BASE_URL || 'https://www.saucedemo.com',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     actionTimeout: 10000,  
     navigationTimeout: 20000,
-    // screenshot: 'only-on-failure',
-    // video: 'retain-on-failure'
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure'
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'setup',
+      testMatch: /auth\.setup\.ts/,
+    },
+    {
       name: 'chromium',
       use: { 
         ...devices['Desktop Chrome'],
+        storageState: 'playwright/.auth/user.json',
         viewport: null,
         deviceScaleFactor: undefined,
         launchOptions: {
           args: ['--start-maximized'],
         },
       },
+      dependencies: ['setup'],
     },
 
     // {

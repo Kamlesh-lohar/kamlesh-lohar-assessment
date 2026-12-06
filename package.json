@@ -2,7 +2,14 @@
   "name": "kamlesh-lohar-assessment",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --grep @ui",
+    "test:api": "npx playwright test --grep @api",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:legacy": "npx playwright test tests/legacy",
+    "test:report": "npx playwright show-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
