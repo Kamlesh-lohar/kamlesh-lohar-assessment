@@ -8,31 +8,72 @@ This repository contains a Playwright + TypeScript automation framework built fo
 - **API Testing:** CRUD operations for [Restful-Booker](https://restful-booker.herokuapp.com).
 - **Session Management:** Using `storageState` for efficient authentication.
 - **Reporting:** HTML reports with trace and screenshot capture on failure.
-- **Parallel Execution:** Configured for optimized performance.
 
 ---
 
-## 🧪 Commands
-- **Run All Tests:** `npm test`
-- **UI Tests:** `npm run test:ui`
-- **API Tests:** `npm run test:api`
-- **Legacy Suite (Debugged):** `npm run test:legacy`
-- **Generate/View Report:** `npm run test:report`
+## 🛠️ Setup & Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Kamlesh-lohar/kamlesh-lohar-assessment
+   cd kamlesh-lohar-assessment
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Environment Configuration:**
+   The project uses environment variables. Ensure a `.env` file exists in the root.
+   Example:
+   BASE_URL= https://www.saucedemo.com
+   API_URL=https://restful-booker.herokuapp.com
+   STANDARD_USER=standard_user
+   LOCKED_OUT_USER=locked_out_user
+   PROBLEM_USER=problem_user
+   PERFORMANCE_GLITCH_USER=performance_glitch_user
+   PASSWORD=secret_sauce
 
 ---
 
-## 📂 Project Structure & Created Files
-- **`api/helpers/BookingHelper.ts`**: API client layer for Restful-Booker.
-- **`pageObjects/ui/`**: 
-    - `LoginPage.ts`, `ProductsPage.ts`, `CartPage.ts`, `CheckoutPage.ts`
-- **`tests/`**:
-    - `ui/saucedemo.spec.ts`: Main UI test suite.
-    - `ui/ui.fixtures.ts`: Custom Page Object fixtures.
-    - `api/booking.spec.ts`: API test suite.
-    - `auth/auth.setup.ts`: Global authentication setup.
-    - `legacy/legacy.spec.ts`: Debugged and fixed legacy test suite.
-- **`utils/Logger.ts`**: Step-based logging utility.
-- **`playwright.config.ts`**: Global configuration (Maximized windows, headless options, CI settings).
+## 🧪 Running Tests
+
+### UI Tests
+```bash
+# Run all UI tests
+npx playwright test --project=chromium --grep @ui
+
+# Run UI tests in headed mode
+npx playwright test --project=chromium --grep @ui --headed
+```
+
+### API Tests
+```bash
+# Run all API tests
+npx playwright test --grep @api
+```
+
+### Legacy & Debugging
+```bash
+# Run the fixed legacy tests
+npx playwright test tests/legacy --repeat-each 10
+```
+
+### Parallel Execution
+Tests are configured to run in parallel by default. To adjust workers:
+```bash
+npx playwright test --workers 4
+```
+
+---
+
+## 🏗️ Framework Design Decisions
+
+1. **Page Object Model (POM):** Decoupled locators and actions from the test scripts to ensure high maintainability.
+2. **Global Setup (Auth):** Used `auth.setup.ts` to log in once for the `standard_user` and save the storage state. This reduces test execution time by avoiding redundant login steps.
+3. **Custom Fixtures:** Extended Playwright's base test to inject Page Objects directly into tests, making them cleaner.
+4. **Tagging Strategy:** Used tags like `@ui`, `@api`, `@smoke`, and `@regression` for selective test execution.
 
 ---
 
